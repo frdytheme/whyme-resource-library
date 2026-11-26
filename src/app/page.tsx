@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-const kakaoChannelUrl = "https://linktr.ee/why_me_brand";
+const kakaoChannelUrl = "https://litt.ly/whyme";
 
 export default function Home() {
   return (

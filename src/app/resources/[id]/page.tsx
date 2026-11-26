@@ -164,6 +164,31 @@ export default async function ResourceDetailPage({ params, searchParams }: Resou
                     className={index === 0 ? "" : "border-t border-stone-200/70 pt-6"}
                   >
                     <h2 className="text-lg font-semibold text-stone-950">{section.title}</h2>
+                    {section.comparison ? (
+                      <table className="mt-4 w-full table-fixed border-collapse text-left text-sm leading-6">
+                        <caption className="sr-only">{section.title}</caption>
+                        <thead>
+                          <tr className="border-y border-stone-200 bg-stone-50">
+                            <th scope="col" className="w-[22%] break-words px-2 py-3 font-medium text-stone-500 sm:px-3">구분</th>
+                            {section.comparison.columns.map((column) => (
+                              <th key={column} scope="col" className="break-words px-2 py-3 font-semibold text-[#0A7C6E] sm:px-3">
+                                {column}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.comparison.rows.map((row) => (
+                            <tr key={row.label} className="border-b border-stone-200 align-top">
+                              <th scope="row" className="break-words bg-stone-50/60 px-2 py-3 font-medium text-stone-700 sm:px-3">{row.label}</th>
+                              {row.values.map((value, cellIndex) => (
+                                <td key={cellIndex} className="break-words px-2 py-3 text-stone-600 sm:px-3">{renderStrongText(value)}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    ) : null}
                     <div className="mt-3 grid gap-3">
                       {section.body.map((paragraph) => (
                         <p
@@ -325,6 +350,8 @@ function getGuideImageGroups(resource: Resource): GuideImageGroup[] {
         return {
           id: group.id,
           label: group.label,
+          prerequisite: group.prerequisite,
+          supplementalVideos: group.supplementalVideos,
           images: getGuideImages(resource, group.id, groupDir, group.directory),
         };
       })

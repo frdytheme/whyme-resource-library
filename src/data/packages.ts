@@ -22,6 +22,7 @@ export const packages: ResourcePackage[] = [
       "아이에게 유튜브 사용을 허용하기 전에 추천 영상, 쇼츠, 제한모드처럼 기본 시청 환경을 먼저 정리하세요.",
     keywords: ["유튜브", "쇼츠", "제한모드", "알고리즘", "시청기록", "처음"],
     resourceIds: [
+      "youtube-family-center",
       "youtube-restricted-mode",
       "youtube-watch-history-reset",
       "youtube-shorts-hide-30days",
@@ -123,6 +124,7 @@ export const packages: ResourcePackage[] = [
       "영상, 이미지, 광고가 과하게 노출되지 않도록 플랫폼 설정과 콘텐츠 판단 기준을 함께 확인합니다.",
     keywords: ["유해 콘텐츠", "광고", "제한모드", "디스코드", "브라우저", "미디어 기준"],
     resourceIds: [
+      "youtube-family-center",
       "youtube-restricted-mode",
       "youtube-feedback-controls",
       "discord-sensitive-content-filter",
@@ -167,6 +169,7 @@ export const packages: ResourcePackage[] = [
       "유튜브 쇼츠 노출과 추천 알고리즘을 조정하고, 카카오톡 숏폼 이용을 제한해 짧은 영상이 계속 이어지는 흐름을 줄이는 설정 모음입니다.",
     keywords: ["숏폼", "쇼츠", "유튜브", "시청기록", "알고리즘", "피드 제한", "카카오톡", "패밀리 계정"],
     resourceIds: [
+      "youtube-family-center",
       "youtube-shorts-hide-30days",
       "youtube-shorts-feed-limit",
       "youtube-watch-history-reset",

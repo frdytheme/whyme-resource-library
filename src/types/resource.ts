@@ -72,17 +72,24 @@ export type ImageGuideGroup = {
   id: string;
   label: string;
   directory: string;
+  prerequisite?: { groupId: string; message: string };
+  supplementalVideos?: VideoGuide[];
 };
 
 export type VideoGuide = {
   title: string;
   url: string;
   description?: string;
+  afterGroupId?: string;
 };
 
 export type ContentSection = {
   title: string;
   body: string[];
+  comparison?: {
+    columns: [string, string];
+    rows: { label: string; values: [string, string] }[];
+  };
 };
 
 export type Concern = {

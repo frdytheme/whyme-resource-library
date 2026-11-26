@@ -19,6 +19,8 @@ export type GuideImageGroup = {
   id: string;
   label: string;
   images: GuideImage[];
+  prerequisite?: { groupId: string; message: string };
+  supplementalVideos?: VideoGuide[];
 };
 
 type GuideImageTabsProps = {
@@ -55,21 +57,20 @@ export function GuideImageTabs({
       url: video.url.trim(),
     }))
     .filter((video) => video.url.length > 0);
-  const tabs: GuideTab[] = [
-    ...(visibleVideos.length > 0
-      ? visibleVideos.map((video, index) => ({
+  const videoTabs = visibleVideos.map((video, index) => ({
           id: `video-${index}`,
-          label: visibleVideos.length > 1 ? video.title : "영상 가이드",
+          label: video.afterGroupId || visibleVideos.length > 1 ? video.title : "영상 가이드",
           type: "video" as const,
           video,
-        }))
-      : []),
-    ...visibleGroups.map((group) => ({
+        }));
+  const tabs: GuideTab[] = [
+    ...videoTabs.filter((tab) => !visibleGroups.some((group) => group.id === tab.video.afterGroupId)),
+    ...visibleGroups.flatMap((group): GuideTab[] => [{
       id: group.id,
       label: group.label,
       type: "image" as const,
       group,
-    })),
+    }, ...videoTabs.filter((tab) => tab.video.afterGroupId === group.id)]),
   ];
   const initialActiveTabId = tabs.some((tab) => tab.id === initialTabId)
     ? initialTabId
@@ -87,14 +88,18 @@ export function GuideImageTabs({
   }
 
   function getTabHref(tabId: string) {
-    return `?guide=${encodeURIComponent(tabId)}`;
+    const params = new URLSearchParams(
+      typeof window === "undefined" ? "" : window.location.search,
+    );
+    params.set("guide", tabId);
+    params.delete("image");
+    return `?${params.toString()}`;
   }
 
   if (tabs.length === 1) {
     return activeTab.type === "image" ? (
-      <GuideImageCarousel
-        images={activeTab.group.images}
-        guideId={activeTab.id}
+      <ImageGuidePanel
+        group={activeTab.group}
         initialIndex={initialImageIndex}
       />
     ) : (
@@ -111,7 +116,7 @@ export function GuideImageTabs({
           return (
             <a
               key={tab.id}
-              href={getTabHref(tab.id)}
+              href={`?guide=${encodeURIComponent(tab.id)}`}
               role="tab"
               aria-selected={isActive}
               onClick={(event) => {
@@ -139,17 +144,48 @@ export function GuideImageTabs({
         })}
       </div>
 
+      {activeTab.type === "image" && activeTab.group.prerequisite ? (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-l-2 border-[#0A7C6E] bg-white px-4 py-3">
+          <p className="text-sm leading-6 text-stone-600">
+            {activeTab.group.prerequisite.message}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              const target = activeTab.group.prerequisite!.groupId;
+              activateTab(target);
+              window.history.replaceState(null, "", getTabHref(target));
+            }}
+            className="inline-flex max-w-full cursor-pointer items-center justify-center rounded-lg border border-[#0A7C6E] bg-[#0A7C6E] px-4 py-2.5 text-center text-sm font-semibold leading-5 text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#075F54] hover:bg-[#075F54] hover:shadow-md active:translate-y-0 active:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A7C6E] motion-reduce:transform-none motion-reduce:transition-none"
+          >
+            기본 연결 확인하기
+          </button>
+        </div>
+      ) : null}
+
       {activeTab.type === "image" ? (
-        <GuideImageCarousel
+        <ImageGuidePanel
           key={activeTab.id}
-          images={activeTab.group.images}
-          guideId={activeTab.id}
+          group={activeTab.group}
           initialIndex={initialImageIndex}
         />
       ) : (
         <VideoGuidePanel video={activeTab.video} />
       )}
     </section>
+  );
+}
+
+function ImageGuidePanel({ group, initialIndex }: { group: GuideImageGroup; initialIndex: number }) {
+  return (
+    <>
+      <GuideImageCarousel images={group.images} guideId={group.id} initialIndex={initialIndex} />
+      {group.supplementalVideos?.filter((video) => video.url.trim()).map((video) => (
+        <div key={video.url} className="mt-5">
+          <VideoGuidePanel video={video} />
+        </div>
+      ))}
+    </>
   );
 }
 
@@ -164,7 +200,7 @@ function VideoGuidePanel({ video }: { video: VideoGuide }) {
             src={embedUrl}
             title={video.title}
             className="h-full w-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
             allowFullScreen
           />
         </div>
@@ -202,7 +238,7 @@ function getYoutubeEmbedUrl(url: string) {
       return null;
     }
 
-    return `https://www.youtube.com/embed/${videoId}`;
+    return `https://www.youtube.com/embed/${videoId}?fs=1`;
   } catch {
     return null;
   }

@@ -37,6 +37,101 @@ export const resources: Resource[] = [
     isRecommended: true,
   },
   {
+    id: "youtube-family-center",
+    title: "유튜브 가족 센터 연결 및 자녀 보호 설정",
+    category: "platform_safety",
+    subCategory: "youtube",
+    type: "setting_guide",
+    description:
+      "가족 센터에서 자녀용 계정을 만들거나 기존 자녀 계정을 연결하고, YouTube Kids·일반 YouTube·청소년 계정별 콘텐츠 범위와 시청 환경을 관리하는 가이드입니다.",
+    keywords: ["유튜브", "가족 센터", "YouTube Kids", "청소년 계정", "자녀 보호", "쇼츠 제한"],
+    tags: ["가족 센터", "자녀 보호", "시간 관리"],
+    relatedConcerns: ["shorts_overuse", "harmful_content", "family_media_rules"],
+    difficulty: "normal",
+    estimatedTime: "10분",
+    recommendedAge: ["유아", "초등 저학년", "초등 고학년", "중학생", "고등학생"],
+    image: "/images/guides/youtube-family-center/cover.webp",
+    videoGuides: [
+      {
+        title: "영상: 아동용 계정 생성·설정",
+        url: "https://youtu.be/cCZOa0Q1YDo",
+        description: "아동용 계정 생성부터 콘텐츠·시간 관리 등 보호 설정까지 순서대로 안내합니다. 설정 후 자녀에게 보이는 화면도 함께 확인할 수 있습니다.",
+        afterGroupId: "connection",
+      },
+    ],
+    imageGuideGroups: [
+      {
+        id: "connection",
+        label: "기본 연결",
+        directory: "youtube-family-center",
+        supplementalVideos: [
+          {
+            title: "청소년 초대 따라하기: 자녀 계정 연결",
+            url: "https://youtu.be/kT8LLEUh-gE",
+            description: "부모 계정에서 초대하고 자녀 계정에서 수락해 연결을 완료하는 과정을 안내합니다.",
+          },
+        ],
+      },
+      {
+        id: "kids",
+        label: "아동용 · Kids",
+        directory: "youtube-family-center/kids",
+        prerequisite: { groupId: "connection", message: "가족 센터에서 아동용 YouTube Kids 프로필을 추가한 후 진행해주세요." },
+      },
+      {
+        id: "kids-youtube",
+        label: "아동용 · 일반 YouTube",
+        directory: "youtube-family-center/kids-youtube",
+        prerequisite: { groupId: "connection", message: "아동용 계정에서 일반 YouTube를 이용하도록 설정한 후 진행해주세요. 처음이라면 기본 연결부터 확인해주세요." },
+      },
+      {
+        id: "teen",
+        label: "청소년 계정 연결",
+        directory: "youtube-family-center/teen",
+        prerequisite: { groupId: "connection", message: "가족 센터에서 청소년 계정 초대와 연결을 완료한 후 진행해주세요." },
+      },
+    ],
+    contentSections: [
+      {
+        title: "어떤 방식으로 연결할까요?",
+        comparison: {
+          columns: ["아동용 계정 추가", "청소년 초대"],
+          rows: [
+            { label: "이런 경우", values: ["부모가 자녀용 시청 환경을 만들어 제공할 때", "자녀가 이미 사용하는 계정을 연결할 때"] },
+            { label: "관리 방식", values: ["부모가 콘텐츠 범위와 보호 설정 관리", "자녀와 합의한 콘텐츠 범위와 시간 관리"] },
+            { label: "핵심 차이", values: ["부모가 정한 콘텐츠 수준·쇼츠 한도를 **자녀가 임의로 변경할 수 없음**", "자녀가 **감독 연결을 해제할 수 있음**"] },
+          ],
+        },
+        body: ["부모 기기를 빌려줄 때도 **부모 계정 그대로 보여주기보다 자녀용 계정으로 전환**해주세요. 실제 연결 가능 여부는 계정 연령과 국가별 이용 조건에 따라 달라집니다."],
+      },
+      {
+        title: "아동용 계정, 무엇으로 보여줄까요?",
+        comparison: {
+          columns: ["YouTube Kids", "일반 YouTube 감독 계정"],
+          rows: [
+            { label: "이용 환경", values: ["어린이용 별도 서비스", "일반 유튜브에 보호 설정 적용"] },
+            { label: "콘텐츠 수준", values: ["만 4세 이하 / 5~8세 / 9~12세", "만 9세 이상 / 13세 이상 / 16세 이상"] },
+            { label: "선택 기준", values: ["어린이용 콘텐츠부터 시작하고 싶을 때", "더 넓은 콘텐츠를 보호 설정과 함께 이용할 때"] },
+            { label: "주요 설정", values: ["콘텐츠 수준, 자동재생 숨기기, 기록 관리", "콘텐츠 수준, 자동재생 숨기기, 쇼츠 한도, 휴식·취침 알림, 기록 관리"] },
+          ],
+        },
+        body: ["위 나이는 **콘텐츠 수준의 기준**이며 계정 가입 연령과는 다릅니다."],
+      },
+      {
+        title: "일반 YouTube: 알고리즘 정리로 직접 고르는 연습",
+        body: [
+          "**일반 YouTube 감독 대상 계정**에서는 시청·검색 기록 삭제와 일시중지로 추천 흐름을 정리할 수 있습니다. 직접 검색하고 선택하는 **'의도된 불편함'**을 만들어, 추천에 끌려가기보다 스스로 고르는 연습을 도와주세요.",
+        ],
+      },
+      {
+        title: "성장할수록 대화와 합의부터",
+        body: [
+          "처음에는 부모가 이용 환경을 마련하고, 성장하면서 **자녀와 함께 기준을 정해주세요.** 청소년 초대는 연결 해제가 가능하므로 강제적인 통제보다 충분한 설명과 합의를 바탕으로 활용하는 것이 좋습니다.",
+        ],
+      },
+    ],
+  },
+  {
     id: "youtube-watch-history-reset",
     title: "유튜브 시청기록 삭제 및 중단",
     category: "platform_safety",
