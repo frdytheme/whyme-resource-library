@@ -51,20 +51,17 @@ export const resources: Resource[] = [
     estimatedTime: "10분",
     recommendedAge: ["유아", "초등 저학년", "초등 고학년", "중학생", "고등학생"],
     image: "/images/guides/youtube-family-center/cover.webp",
-    videoGuides: [
-      {
-        title: "영상: 아동용 계정 생성·설정",
-        url: "https://youtu.be/cCZOa0Q1YDo",
-        description: "아동용 계정 생성부터 콘텐츠·시간 관리 등 보호 설정까지 순서대로 안내합니다. 설정 후 자녀에게 보이는 화면도 함께 확인할 수 있습니다.",
-        afterGroupId: "connection",
-      },
-    ],
     imageGuideGroups: [
       {
         id: "connection",
         label: "기본 연결",
         directory: "youtube-family-center",
         supplementalVideos: [
+          {
+            title: "아동용 계정 생성·설정 따라하기",
+            url: "https://youtu.be/cCZOa0Q1YDo",
+            description: "아동용 계정 생성부터 콘텐츠·시간 관리 등 보호 설정까지 순서대로 안내합니다. 설정 후 자녀에게 보이는 화면도 함께 확인할 수 있습니다.",
+          },
           {
             title: "청소년 초대 따라하기: 자녀 계정 연결",
             url: "https://youtu.be/kT8LLEUh-gE",
