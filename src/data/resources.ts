@@ -187,7 +187,7 @@ export const resources: Resource[] = [
     difficulty: "normal",
     estimatedTime: "5분",
     recommendedAge: ["초등 저학년", "초등 고학년", "중학생"],
-    videoGuides: [{ title: "영상 가이드", url: "https://youtu.be/hiOj7I1dcJU" }],
+    videoGuides: [{ title: "영상 가이드", url: "https://youtu.be/iqhprNJ3Xcw" }],
     image: "/images/guides/youtube-shorts-feed-limit/cover.webp",
     isRecommended: true,
   },
